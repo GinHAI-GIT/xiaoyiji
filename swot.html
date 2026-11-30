@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>校易集 · SWOT 战略分析</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:#070b12;color:#e8eef8;overflow-x:hidden;position:relative;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(880px 520px at 16% 6%,rgba(201,162,39,.13),transparent 62%),
+    radial-gradient(760px 480px at 88% 84%,rgba(42,96,160,.18),transparent 66%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.45;
+  background-image:linear-gradient(rgba(120,160,200,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,200,.045) 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:radial-gradient(circle at 46% 34%,#000 26%,transparent 76%);
+  -webkit-mask-image:radial-gradient(circle at 46% 34%,#000 26%,transparent 76%);
+}
+.wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:24px 30px 48px}
+
+/* ---------- 头部 ---------- */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:18px;flex-wrap:wrap}
+.kicker{font-size:11px;letter-spacing:3px;color:#8a7a4d;margin-bottom:10px}
+h1{font-size:27px;margin:0 0 7px;font-weight:750;letter-spacing:-.3px;line-height:1.2}
+h1 em{font-style:normal;background:linear-gradient(120deg,#F2E2B0,#E4C170 48%,#B08A22);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:12px;line-height:1.75;color:#93a3ba;margin:0;max-width:700px}
+.lead b{color:#dfe8f5;font-weight:600}
+.toplinks{display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
+.btn{
+  cursor:pointer;font:inherit;font-size:11.5px;color:#c9b27a;background:transparent;
+  border:1px solid rgba(228,193,112,.32);border-radius:18px;padding:7px 14px;transition:.18s;letter-spacing:.4px;
+}
+.btn:hover{background:rgba(228,193,112,.13);color:#F2E2B0;border-color:rgba(228,193,112,.62)}
+.btn.ghost{color:#8e9fb4;border-color:rgba(255,255,255,.14)}
+.btn.ghost:hover{color:#dfe8f5;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.28)}
+
+/* ---------- 主体网格 ---------- */
+.board{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.verdict-row{margin-top:14px}
+
+/* ---------- 四象限 ---------- */
+.matrix{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.matrix .axis-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.quad{
+  position:relative;border-radius:14px;border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(180deg,rgba(18,29,46,.82),rgba(9,14,23,.92));
+  padding:0;overflow:hidden;transition:border-color .22s,box-shadow .22s,transform .22s;
+}
+.quad::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c);opacity:.9;
+  box-shadow:0 0 22px var(--c);
+}
+.quad.dim{opacity:.42}
+.quad.lit{border-color:color-mix(in srgb,var(--c) 46%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 18%,transparent),0 22px 48px -32px #000}
+.qhead{display:flex;align-items:baseline;gap:9px;padding:12px 15px 7px;position:relative}
+.qletter{
+  font-size:17px;font-weight:800;color:#fff;width:27px;height:27px;flex:none;border-radius:7px;
+  display:grid;place-items:center;background:var(--c);box-shadow:0 6px 18px -8px var(--c);letter-spacing:0;
+}
+.qname{font-size:14px;font-weight:650;color:#eef4fc;letter-spacing:.3px}
+.qen{font-size:9.5px;letter-spacing:1.4px;color:#6f8098;text-transform:uppercase;margin-left:auto}
+.qbody{padding:0 10px 9px}
+.item{
+  display:flex;gap:8px;align-items:flex-start;padding:6px 7px 6px 8px;border-radius:7px;cursor:pointer;
+  transition:background .16s;position:relative;
+}
+.item:hover{background:rgba(255,255,255,.045)}
+.item::before{
+  content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--c);
+  opacity:0;transition:opacity .18s;
+}
+.item:hover::before,.item.on::before{opacity:.95}
+.dot{
+  width:13px;height:13px;border-radius:50%;border:1.4px solid rgba(255,255,255,.28);flex:none;margin-top:3px;
+  transition:.18s;position:relative;
+}
+.item:hover .dot{border-color:var(--c)}
+.item.on .dot{background:var(--c);border-color:var(--c);box-shadow:0 0 12px -2px var(--c)}
+.item.on .dot::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:#08111c}
+.item .txt{font-size:11.8px;line-height:1.6;color:#aab9cc}
+.item.on .txt{color:#e9f1fb}
+.item .sub{display:block;font-size:10px;color:#6f8098;margin-top:1px;line-height:1.55}
+.item.on .sub{color:#8fa3ba}
+.item.flash{animation:flash 1.1s ease-out}
+@keyframes flash{
+  0%{background:rgba(228,193,112,.28)}
+  100%{background:transparent}
+}
+.qfoot{padding:0 15px 11px}
+.qstrat{font-size:10px;color:#6f8098;letter-spacing:.3px}
+.qstrat b{color:var(--c);font-weight:600}
+
+/* ---------- 右栏 ---------- */
+.side{display:flex;flex-direction:column;gap:14px}
+.panel{
+  border-radius:14px;border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(180deg,rgba(17,27,43,.86),rgba(9,14,23,.94));padding:13px 15px;
+}
+.panel + .panel{margin-top:0}
+.panel h3{margin:0 0 9px;font-size:10.5px;letter-spacing:2.2px;color:#8a7a4d;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+.panel h3 span{letter-spacing:.2px;color:#5f7086;font-size:10px;font-weight:400}
+
+/* 雷达 */
+.radar{display:flex;align-items:center;gap:16px}
+.radar svg{flex:none}
+.radar .rlegend{font-size:10.5px;line-height:2;color:#8395ab}
+.radar .rlegend i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:6px;vertical-align:1px}
+.radar .rlegend b{color:#e8eef8;font-weight:600}
+
+/* 战略卡 */
+.strat{
+  position:relative;border-radius:11px;border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.028);padding:9px 12px 10px;cursor:pointer;
+  transition:.2s;overflow:hidden;
+}
+.strat:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.055)}
+.strat.active{border-color:color-mix(in srgb,var(--c) 58%,transparent);background:color-mix(in srgb,var(--c) 9%,rgba(255,255,255,.02))}
+.strat.lead{border-color:rgba(228,193,112,.5)}
+.strat .sh{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.strat .code{font-size:10px;font-weight:800;letter-spacing:.6px;color:#0c1521;background:var(--c);padding:2px 6px;border-radius:4px;flex:none}
+.strat .nm{font-size:12.8px;font-weight:650;color:#e8eef8}
+.strat .rank{margin-left:auto;font-size:9.5px;letter-spacing:1px;color:#c9b27a;opacity:0;transition:.2s}
+.strat.lead .rank{opacity:1}
+.strat .ds{font-size:10.5px;line-height:1.55;color:#8b9cb2}
+.bar{height:3px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--c);border-radius:3px;transition:width .5s cubic-bezier(.2,.7,.3,1);box-shadow:0 0 10px var(--c)}
+.meta{display:flex;justify-content:space-between;margin-top:4px;font-size:9.5px;color:#5f7086;letter-spacing:.4px}
+
+/* 综合判断 */
+.verdict{
+  border-radius:14px;border:1px solid rgba(228,193,112,.28);
+  background:linear-gradient(135deg,rgba(228,193,112,.10),rgba(9,14,23,.9));padding:13px 16px;
+}
+.verdict .vk{font-size:10px;letter-spacing:2.2px;color:#c9b27a;margin-bottom:8px}
+.verdict .vt{font-size:12.5px;line-height:1.85;color:#dbe6f4}
+.verdict .vt b{color:#F2E2B0;font-weight:600}
+.verdict .vs{margin-top:10px;font-size:10.5px;color:#7d8ea6;line-height:1.8;border-top:1px dashed rgba(255,255,255,.1);padding-top:9px}
+
+.hint{
+  margin-top:20px;font-size:11px;color:#5f7086;line-height:2;letter-spacing:.2px;
+  border-top:1px solid rgba(255,255,255,.07);padding-top:14px;
+}
+.hint b{color:#8d9db4;font-weight:600}
+
+@media(max-width:1080px){
+  .board{grid-template-columns:1fr}
+  h1{font-size:26px}
+  .wrap{padding:26px 16px 46px}
+  .matrix{grid-template-rows:auto auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="kicker">04 · 战略与团队</div>
+      <h1>SWOT 战略分析 · <em>一图看懂攻守之势</em></h1>
+      <p class="lead">左边是四象限。点任意一条，它就会被计入<b>攻守配置</b>；右边的四条战略会实时算出支撑强度，并告诉你现在这一票偏向哪一边。</p>
+    </div>
+    <div class="toplinks">
+      <button class="btn" id="btnPlan">载入计划书方案</button>
+      <button class="btn ghost" id="btnClear">清空</button>
+      <a class="btn ghost" href="index.html">返回入口</a>
+    </div>
+  </div>
+
+  <div class="board">
+    <!-- 四象限 -->
+    <div class="matrix" id="matrix">
+      <svg class="axis-svg" viewBox="0 0 100 100" preserveAspectRatio="none" id="axisSvg"></svg>
+    </div>
+
+    <!-- 右栏 -->
+    <div class="side">
+      <div class="panel">
+        <h3>配置雷达 <span id="radarHint">未选择</span></h3>
+        <div class="radar">
+          <svg width="168" height="168" viewBox="0 0 168 168" id="radarSvg"></svg>
+          <div class="rlegend" id="radarLegend"></div>
+        </div>
+        <h3 style="margin-top:18px">战略推论 <span>点击看它由哪几条支撑</span></h3>
+        <div id="strats" style="display:flex;flex-direction:column;gap:9px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="verdict verdict-row">
+    <div class="vk">综合判断</div>
+    <div class="vt" id="verdictText"></div>
+    <div class="vs" id="verdictSub"></div>
+  </div>
+
+  <div class="hint">
+    <b>怎么玩</b>：点条目投票 → 看四条战略的支撑强度排序；点战略卡 → 反向高亮支撑它的条目；<b>载入计划书方案</b> 会选中计划书实际主推的四条，方便课堂直接讲。
+  </div>
+</div>
+
+<script>
+/* ============ 数据 ============ */
+const QUADS = [
+  {
+    key:'S', name:'优势', en:'Strengths', color:'#4d8fd0',
+    items:[
+      {id:'s1', t:'校园实名信任壁垒', s:'对应 648 元诈骗痛点'},
+      {id:'s2', t:'线下机器 + 线上 App 的交易履约闭环', s:'别人只有信息流，它有交付'},
+      {id:'s3', t:'低价高频定位清晰', s:'客单 25 元，易起量'},
+      {id:'s4', t:'成本可控', s:'8 人轻团队，无冗余'}
+    ],
+    strat:'S-O 增长型：凭信任优势快速复制多校区'
+  },
+  {
+    key:'W', name:'劣势', en:'Weaknesses', color:'#d9913f',
+    items:[
+      {id:'w1', t:'资金仅够单校区试点', s:'抗风险能力弱'},
+      {id:'w2', t:'识别与估价依赖第三方模型 / API', s:'核心能力不在自己手里'},
+      {id:'w3', t:'单机单点故障影响履约体验', s:'一台坏了就是一处断供'},
+      {id:'w4', t:'低价压低毛利天花板', s:'品牌从零开始'}
+    ],
+    strat:'W-O 扭转型：用融资与绿色校园政策补短板'
+  },
+  {
+    key:'O', name:'机会', en:'Opportunities', color:'#3aa88e',
+    items:[
+      {id:'o1', t:'校园墙未满足的专业化交易空位', s:'需求在，工具不在'},
+      {id:'o2', t:'学生投诉诉讼强烈', s:'实名平台天然有口碑'},
+      {id:'o3', t:'绿色校园 / 循环经济政策导向', s:'顺政策，落地阻力小'},
+      {id:'o4', t:'模型跑通后可向多校区低成本复制', s:'边际成本极低'}
+    ],
+    strat:'S-O 增长型：把第一个校区做深做透'
+  },
+  {
+    key:'T', name:'威胁', en:'Threats', color:'#c25555',
+    items:[
+      {id:'t1', t:'闲鱼 / 转转等大平台向校园下沉', s:'流量与品牌碾压'},
+      {id:'t2', t:'校园墙自我升级', s:'补齐分类与搜索就会分流'},
+      {id:'t3', t:'人脸 / 匿名社交合规持续收紧', s:'实名链路是双刃剑'},
+      {id:'t4', t:'安全事故一票否决 · 寒暑假季节性', s:'一次出事就归零'}
+    ],
+    strat:'S-T 防御型：安全与合规前置，抢时间窗'
+  }
+];
+
+const STRATS = [
+  {id:'so', code:'S-O', a:'S', b:'O', name:'增长型', color:'#E4C170', desc:'用实名信任优势快速复制多校区'},
+  {id:'wo', code:'W-O', a:'W', b:'O', name:'扭转型', color:'#d9913f', desc:'以融资与绿色校园政策补齐资金与技术短板'},
+  {id:'st', code:'S-T', a:'S', b:'T', name:'防御型', color:'#4d8fd0', desc:'安全与合规前置，在校园墙升级前抢时间窗'},
+  {id:'wt', code:'W-T', a:'W', b:'T', name:'收缩型', color:'#c25555', desc:'单点验证，不盲目铺开，现金流为主'}
+];
+
+const PLAN = ['s1','w1','o1','t3'];   /* 计划书实际主推的四条 */
+
+/* ============ 状态 ============ */
+const sel = new Set();
+let activeStrat = null;
+
+const matrix = document.getElementById('matrix');
+const svg = document.getElementById('axisSvg');
+const stratsEl = document.getElementById('strats');
+
+/* ============ 渲染四象限 ============ */
+function renderQuads(){
+  QUADS.forEach(function(q, qi){
+    const el = document.createElement('div');
+    el.className = 'quad';
+    el.style.setProperty('--c', q.color);
+    el.dataset.q = q.key;
+    el.style.gridColumn = (qi % 2) + 1;
+    el.style.gridRow = Math.floor(qi / 2) + 1;
+    el.innerHTML =
+      '<div class="qhead">'
+      + '<div class="qletter">' + q.key + '</div>'
+      + '<div><div class="qname">' + q.name + '</div></div>'
+      + '<div class="qen">' + q.en + '</div>'
+      + '</div>'
+      + '<div class="qbody">' + q.items.map(function(it){
+          return '<div class="item" data-id="' + it.id + '" data-q="' + q.key + '">'
+            + '<span class="dot"></span>'
+            + '<span class="txt">' + it.t + '<span class="sub">' + it.s + '</span></span>'
+            + '</div>';
+        }).join('') + '</div>'
+      + '<div class="qfoot"><div class="qstrat">战略指向：<b>' + q.strat + '</b></div></div>';
+    matrix.appendChild(el);
+  });
+}
+
+/* ============ 战略连线 ============ */
+const NODE = {S:[25,25], W:[75,25], O:[25,75], T:[75,75]};
+function renderAxis(){
+  const lines = STRATS.map(function(s){
+    const p1 = NODE[s.a], p2 = NODE[s.b];
+    return '<line class="axis-line" data-id="' + s.id + '" x1="' + p1[0] + '" y1="' + p1[1]
+      + '" x2="' + p2[0] + '" y2="' + p2[1] + '" stroke="' + s.color + '" stroke-width="1.2"'
+      + ' stroke-linecap="round" opacity="0.20" vector-effect="non-scaling-stroke"'
+      + ' style="transition:opacity .3s,stroke-width .3s"/>';
+  }).join('');
+  const cross = '<line x1="50" y1="1" x2="50" y2="99" stroke="rgba(255,255,255,.07)" stroke-width="1" vector-effect="non-scaling-stroke"/>'
+    + '<line x1="1" y1="50" x2="99" y2="50" stroke="rgba(255,255,255,.07)" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+  svg.innerHTML = cross + lines;
+}
+
+/* ============ 雷达 ============ */
+const radar = document.getElementById('radarSvg');
+function renderRadarBase(){
+  const cx = 84, cy = 84, R = 64;
+  let g = '';
+  [1, 0.66, 0.33].forEach(function(k){
+    const pts = [[cx, cy - R*k], [cx + R*k, cy], [cx, cy + R*k], [cx - R*k, cy]].map(function(p){ return p.join(','); }).join(' ');
+    g += '<polygon points="' + pts + '" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1"/>';
+  });
+  QUADS.forEach(function(q, i){
+    const ang = -Math.PI/2 + i * Math.PI/2;
+    const x = cx + Math.cos(ang) * R, y = cy + Math.sin(ang) * R;
+    g += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" stroke="' + q.color + '" stroke-opacity=".22" stroke-width="1"/>';
+    g += '<text x="' + (cx + Math.cos(ang) * (R + 11)) + '" y="' + (cy + Math.sin(ang) * (R + 11) + 3.5)
+      + '" fill="' + q.color + '" font-size="9" text-anchor="middle" font-weight="700">' + q.key + '</text>';
+  });
+  g += '<polygon id="radarShape" points="" fill="rgba(228,193,112,.16)" stroke="#E4C170" stroke-width="1.4" stroke-linejoin="round"/>';
+  radar.innerHTML = g;
+}
+function updateRadar(){
+  const cx = 84, cy = 84, R = 64, base = 0.30;
+  const pts = QUADS.map(function(q, i){
+    const picked = q.items.filter(function(it){ return sel.has(it.id); }).length;
+    const ratio = q.items.length ? picked / q.items.length : 0;
+    const r = R * (base + ratio * (1 - base));
+    const ang = -Math.PI/2 + i * Math.PI/2;
+    return [(cx + Math.cos(ang) * r).toFixed(1), (cy + Math.sin(ang) * r).toFixed(1)].join(',');
+  }).join(' ');
+  const shape = document.getElementById('radarShape');
+  if(shape) shape.setAttribute('points', pts);
+
+  document.getElementById('radarHint').textContent = sel.size ? ('已选 ' + sel.size + ' 条') : '未选择';
+  document.getElementById('radarLegend').innerHTML = QUADS.map(function(q){
+    const picked = q.items.filter(function(it){ return sel.has(it.id); }).length;
+    return '<div><i style="background:' + q.color + '"></i>' + q.key + ' ' + q.name
+      + ' <b>' + picked + '/' + q.items.length + '</b></div>';
+  }).join('');
+}
+
+/* ============ 战略卡 ============ */
+function scoreOf(s){
+  const qa = QUADS.filter(function(q){ return q.key === s.a; })[0];
+  const qb = QUADS.filter(function(q){ return q.key === s.b; })[0];
+  const pa = qa.items.filter(function(it){ return sel.has(it.id); }).length;
+  const pb = qb.items.filter(function(it){ return sel.has(it.id); }).length;
+  const total = qa.items.length + qb.items.length;
+  return {n: pa + pb, total: total, pct: Math.round((pa + pb) / total * 100)};
+}
+
+function renderStrats(){
+  const scores = STRATS.map(function(s){ return scoreOf(s); });
+  const max = Math.max.apply(null, scores.map(function(x){ return x.pct; }));
+  const hasAny = sel.size > 0;
+
+  stratsEl.innerHTML = STRATS.map(function(s, i){
+    const sc = scores[i];
+    const isLead = hasAny && sc.pct === max && max > 0;
+    return '<div class="strat' + (activeStrat === s.id ? ' active' : '') + (isLead ? ' lead' : '') + '"'
+      + ' data-id="' + s.id + '" style="--c:' + s.color + '">'
+      + '<div class="sh"><span class="code">' + s.code + '</span><span class="nm">' + s.name + '</span>'
+      + '<span class="rank">当前最高</span></div>'
+      + '<div class="ds">' + s.desc + '</div>'
+      + '<div class="bar"><i style="width:' + (hasAny ? sc.pct : 0) + '%"></i></div>'
+      + '<div class="meta"><span>支撑 ' + sc.n + ' / ' + sc.total + ' 条</span><span>' + (hasAny ? sc.pct + '%' : '待配置') + '</span></div>'
+      + '</div>';
+  }).join('');
+
+  Array.prototype.forEach.call(stratsEl.children, function(el){
+    el.addEventListener('click', function(){
+      const id = el.dataset.id;
+      activeStrat = (activeStrat === id) ? null : id;
+      renderStrats();
+      highlightLinked();
+    });
+  });
+}
+
+/* ============ 高亮联动 ============ */
+function highlightLinked(){
+  Array.prototype.forEach.call(matrix.querySelectorAll('.quad'), function(q){
+    q.classList.remove('dim', 'lit');
+  });
+  Array.prototype.forEach.call(matrix.querySelectorAll('.item'), function(it){
+    it.classList.remove('flash');
+  });
+
+  const lines = svg.querySelectorAll('.axis-line');
+  Array.prototype.forEach.call(lines, function(l){
+    l.setAttribute('opacity', '0.20');
+    l.setAttribute('stroke-width', '1.2');
+  });
+
+  if(!activeStrat){
+    updateRadar();
+    return;
+  }
+
+  const s = STRATS.filter(function(x){ return x.id === activeStrat; })[0];
+  const keys = [s.a, s.b];
+  Array.prototype.forEach.call(matrix.querySelectorAll('.quad'), function(q){
+    if(keys.indexOf(q.dataset.q) >= 0){
+      q.classList.add('lit');
+    } else {
+      q.classList.add('dim');
+    }
+  });
+  Array.prototype.forEach.call(matrix.querySelectorAll('.item'), function(it){
+    if(keys.indexOf(it.dataset.q) >= 0){
+      it.classList.add('flash');
+    }
+  });
+  Array.prototype.forEach.call(lines, function(l){
+    if(l.dataset.id === s.id){
+      l.setAttribute('opacity', '0.95');
+      l.setAttribute('stroke-width', '2.4');
+    }
+  });
+  updateRadar();
+}
+
+/* ============ 综合判断 ============ */
+function renderVerdict(){
+  const box = document.getElementById('verdictText');
+  const sub = document.getElementById('verdictSub');
+  if(!sel.size){
+    box.innerHTML = '胜负不在于技术先进性，而在<b>「校内实名信任 + 线下机器履约」</b>能否跑通样板校区；机会与威胁指向同一个字——<b>速度</b>。';
+    sub.textContent = '先点左边任意一条开始配置，这里会随你的选择给出判断。';
+    return;
+  }
+  const cnt = {};
+  QUADS.forEach(function(q){
+    cnt[q.key] = q.items.filter(function(it){ return sel.has(it.id); }).length;
+  });
+  const off = cnt.S + cnt.O;
+  const def = cnt.W + cnt.T;
+
+  let t = '', s = '';
+  if(off - def >= 3){
+    t = '<b>进攻窗口</b>：优势与机会的支撑明显更厚。当前配置适合把样板校区跑通后立刻复制——窗口期不长，慢一个月就多一个被抄的可能。';
+    s = '对应 S-O 增长型：优先级 复制 > 补短板 > 防御。';
+  } else if(def - off >= 3){
+    t = '<b>先补短板</b>：劣势与威胁被点得最多。现在铺量只会放大故障面和合规风险，把识别/估价的自研与抗风险资金补上，再谈复制。';
+    s = '对应 W-O 扭转型 + W-T 收缩型：优先级 补短板 > 防御 > 复制。';
+  } else if(cnt.T >= cnt.S && cnt.T >= cnt.O && cnt.T > 0){
+    t = '<b>合规前置</b>：威胁项最重。一次安全事故就能一票否决，速度要让位给"不出事"——实名链路的合规审查应该排在扩张之前。';
+    s = '对应 S-T 防御型：优先级 防御 > 复制 > 补短板。';
+  } else if(cnt.O > 0 && cnt.W > 0 && cnt.S === 0){
+    t = '<b>借势补位</b>：机会很清楚，但自己没有优势兜底。先借绿色校园政策与融资把短板补齐，别用激情替代能力。';
+    s = '对应 W-O 扭转型：优先级 补短板 > 复制 > 防御。';
+  } else {
+    t = '<b>按计划推进</b>：四个象限的压力接近。按 S-O 先验证、S-T 再加固的顺序走，先把一个校区做深，再谈复制。';
+    s = '当前配置均衡，没有单一象限压倒性占优。';
+  }
+  box.innerHTML = t;
+  sub.textContent = s;
+}
+
+/* ============ 交互 ============ */
+matrix.addEventListener('click', function(e){
+  const it = e.target.closest ? e.target.closest('.item') : null;
+  if(!it) return;
+  const id = it.dataset.id;
+  if(sel.has(id)){ sel.delete(id); it.classList.remove('on'); }
+  else {
+    if(sel.size >= 8){ return; }
+    sel.add(id);
+    it.classList.add('on');
+  }
+  activeStrat = null;
+  renderStrats();
+  highlightLinked();
+  renderVerdict();
+});
+
+document.getElementById('btnPlan').addEventListener('click', function(){
+  sel.clear();
+  PLAN.forEach(function(id){ sel.add(id); });
+  Array.prototype.forEach.call(matrix.querySelectorAll('.item'), function(it){
+    it.classList.toggle('on', sel.has(it.dataset.id));
+  });
+  activeStrat = 'so';
+  renderStrats();
+  highlightLinked();
+  renderVerdict();
+});
+
+document.getElementById('btnClear').addEventListener('click', function(){
+  sel.clear();
+  activeStrat = null;
+  Array.prototype.forEach.call(matrix.querySelectorAll('.item'), function(it){ it.classList.remove('on'); });
+  renderStrats();
+  highlightLinked();
+  renderVerdict();
+});
+
+/* ============ 启动 ============ */
+renderQuads();
+renderAxis();
+renderRadarBase();
+renderStrats();
+updateRadar();
+renderVerdict();
+</script>
+</body>
+</html>

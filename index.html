@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>校易集 · 交互原型</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:#070b12;color:#e8eef8;min-height:100vh;position:relative;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 18% 8%,rgba(201,162,39,.14),transparent 62%),
+    radial-gradient(760px 460px at 84% 78%,rgba(42,96,160,.20),transparent 66%),
+    radial-gradient(600px 380px at 62% 26%,rgba(120,60,20,.10),transparent 70%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(120,160,200,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,200,.045) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 78%);
+}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:64px 28px 80px}
+/* 头部 */
+.brand{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.mk{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#E4C170,#B08A22);position:relative;box-shadow:0 0 26px rgba(201,162,39,.45)}
+.mk::after{content:"";position:absolute;inset:9px;border:1.6px solid #0d1a2b;border-radius:3px}
+.brand span{font-size:12px;letter-spacing:3.2px;color:#8a7a4d}
+h1{font-size:44px;margin:0 0 16px;letter-spacing:-.5px;font-weight:750;line-height:1.16}
+h1 em{font-style:normal;background:linear-gradient(120deg,#F2E2B0,#E4C170 46%,#B08A22);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:14.5px;line-height:2;color:#9aa9bd;max-width:720px;margin:0 0 8px}
+.lead b{color:#dfe8f5;font-weight:600}
+.pillars{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 52px}
+.pillars span{font-size:11px;color:#a8b8cc;border:1px solid rgba(255,255,255,.11);border-radius:6px;padding:5px 10px;background:rgba(255,255,255,.035);letter-spacing:.3px}
+/* 卡片 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:22px}
+.card{
+  display:block;text-decoration:none;color:inherit;position:relative;overflow:hidden;
+  border-radius:18px;border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(180deg,rgba(20,32,50,.78),rgba(9,14,23,.9));
+  transition:transform .3s cubic-bezier(.2,.7,.3,1),border-color .3s,box-shadow .3s;
+  box-shadow:0 24px 60px -34px rgba(0,0,0,.95);
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(228,193,112,.5);box-shadow:0 36px 80px -34px rgba(0,0,0,1),0 0 46px -18px rgba(228,193,112,.32)}
+.thumb{height:300px;overflow:hidden;position:relative;background:#0a111b}
+.thumb.stage{background:radial-gradient(circle at 50% 46%,#121a26,#080c12 70%)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:center 42%;transition:transform .55s cubic-bezier(.2,.7,.3,1);opacity:.9}
+.thumb.stage img{object-fit:contain;object-position:center;padding:14px 0 6px;opacity:1;
+  -webkit-mask-image:radial-gradient(ellipse 68% 78% at 50% 47%,#000 58%,transparent 88%);
+  mask-image:radial-gradient(ellipse 68% 78% at 50% 47%,#000 58%,transparent 88%)}
+.card:hover .thumb img{transform:scale(1.045)}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,18,.1) 40%,rgba(9,14,23,.96))}
+.thumb .kind{position:absolute;left:16px;top:16px;z-index:2;font-size:10px;letter-spacing:1.6px;color:#f0dfae;background:rgba(8,14,24,.7);border:1px solid rgba(228,193,112,.4);padding:5px 10px;border-radius:5px;backdrop-filter:blur(6px)}
+.cbody{padding:22px 24px 26px}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;gap:30px;padding:26px 30px}
+.card.wide .cbody{padding:0}
+.swotvis{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:196px}
+.swotvis .q{display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:800;border-radius:11px;border:1px solid;letter-spacing:1px;letter-spacing:.5px}
+.swotvis .q.s{color:#8cbbec;border-color:rgba(77,143,208,.48);background:rgba(77,143,208,.13)}
+.swotvis .q.w{color:#e8b071;border-color:rgba(217,145,63,.46);background:rgba(217,145,63,.12)}
+.swotvis .q.o{color:#68c6ad;border-color:rgba(58,168,142,.46);background:rgba(58,168,142,.12)}
+.swotvis .q.t{color:#e08a8a;border-color:rgba(194,85,85,.46);background:rgba(194,85,85,.12)}
+.swotvis::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:12px;
+  background:
+    linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(228,193,112,.45) 50%,transparent calc(50% + 1px)),
+    linear-gradient(to top right,transparent calc(50% - 1px),rgba(228,193,112,.45) 50%,transparent calc(50% + 1px));}
+.cbody h2{margin:0 0 9px;font-size:20px;font-weight:650;letter-spacing:.3px;display:flex;align-items:center;gap:9px}
+.cbody h2 i{font-style:normal;font-size:16px;color:#E4C170}
+.cbody p{margin:0 0 16px;font-size:12.5px;line-height:1.95;color:#8e9fb4}
+.feats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.feats span{font-size:10px;color:#93a3ba;border:1px solid rgba(255,255,255,.09);border-radius:4px;padding:3px 7px;background:rgba(255,255,255,.03)}
+.go{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#E4C170;font-weight:600;letter-spacing:.4px}
+.go::after{content:"→";transition:transform .25s}
+.card:hover .go::after{transform:translateX(5px)}
+/* 底部 */
+.foot{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);font-size:11px;color:#5f7086;line-height:2}
+.foot b{color:#8d9db4;font-weight:600}
+@media(max-width:760px){
+  .wrap{padding:40px 18px 60px}
+  h1{font-size:30px}
+  .cards{grid-template-columns:1fr}
+  .thumb{height:190px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="mk"></div><span>XIAOYIJI · CAMPUS RESALE</span></div>
+  <h1>校易集 · <em>交互原型</em></h1>
+  <p class="lead">一份课堂商业计划书的三个可视化部分：一个能点的 App 原型，一个把宿舍楼下那台 AI 视觉回收机从外壳拆到 BOM 的网页，还有一张能投票的 SWOT 战略棋盘。</p>
+  <p class="lead">所有数据来自计划书正文（均为作业假设值），每个功能点都能对应回原文条款。</p>
+
+  <div class="pillars">
+    <span>校园墙式信息流</span><span>闲鱼式标准交易</span><span>宿舍楼下 AI 回收机</span><span>7 天可赎回</span><span>单台 BOM 5 万元</span>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="app.html">
+      <div class="thumb">
+        <div class="kind">APP PROTOTYPE</div>
+        <img src="assets/machine-scene.png" alt="校易集 App 原型">
+      </div>
+      <div class="cbody">
+        <h2><i>◉</i>校易集 App 交互原型</h2>
+        <p>发现 · 论坛 · 交易 · 回收 · 消息 · 我的，六个页面全部可点。能逛论坛发帖、切到跨校专区看其他三校的货、点举报走完六步追责链路，也能走完一单担保交易和 7 步回收流程。</p>
+        <div class="feats"><span>校园论坛可发帖</span><span>四校跨校互通</span><span>举报追责六步</span><span>担保支付三步托管</span><span>7 步回收流程</span><span>匿名聊天可发消息</span></div>
+        <span class="go">打开 App 原型</span>
+      </div>
+    </a>
+
+    <a class="card" href="machine.html">
+      <div class="thumb stage">
+        <div class="kind">HARDWARE TEARDOWN</div>
+        <img src="assets/machine-front.png" alt="AI 视觉回收机结构拆解">
+      </div>
+      <div class="cbody">
+        <h2><i>▣</i>AI 回收机 · 整机拆解</h2>
+        <p>五个视角看同一台机器：外观标注、场景实拍、3D 结构拆解、端侧 AI 工作流程、5 万元 BOM 明细。拖动旋转、滚轮把零件拆开，每个部件都能点开看"为什么这么选"和"砍掉会怎样"。</p>
+        <div class="feats"><span>11 个部件可点</span><span>3D 拖动拆解</span><span>模拟断网降级</span><span>BOM 可增删算总价</span><span>对应 BP 条款</span></div>
+        <span class="go">打开拆解页</span>
+      </div>
+    </a>
+
+    <a class="card wide" href="swot.html">
+      <div class="cbody">
+        <h2><i>◆</i>SWOT 战略推演</h2>
+        <p>把计划书里的攻守之势做成一张可点的棋盘：十六条内外部条件随便挑，右边四条战略（SO / WO / ST / WT）实时算出支撑强度；反过来点战略卡，它会告诉你自己由哪几条撑着。</p>
+        <div class="feats"><span>16 条可投票</span><span>四战略实时评分</span><span>雷达图联动</span><span>一键载入计划书方案</span></div>
+        <span class="go">打开战略页</span>
+      </div>
+      <div class="swotvis">
+        <span class="q s">S</span><span class="q w">W</span><span class="q o">O</span><span class="q t">T</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="foot">
+    <b>数据来源</b>：校易集融资商业计划书（课程作业 · 模拟融资）· 单台设备 50,000 元、成熟期单台月毛利约 5,400 元、静态回本 12–15 个月、综合毛利率约 58%。<br>
+    <b>说明</b>：文中经营数据为假设值，用于演示商业模式与硬件构成；整机结构图为示意剖面，非工程图纸。
+  </div>
+</div>
+</body>
+</html>
